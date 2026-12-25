@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+def carpetaJuego = layout.buildDirectory.dir('juego')
+
+android {
+    namespace 'com.akira064.footbreaker'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.akira064.footbreaker'
+        minSdk 26
+        targetSdk 34
+        def n = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+        versionCode n
+        versionName "1.0.$n"
+    }
+    // Clave de pruebas: sirve para instalar y actualizar en tu móvil, no para Google Play
+    signingConfigs {
+        pruebas {
+            storeFile rootProject.file('firma/pruebas.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.pruebas } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+    sourceSets { main { assets.srcDir carpetaJuego } }
+}
+
+// Mete el juego de /web en la app y cambia las letras de Google por las que van dentro
+def juego = tasks.register('juego', Sync) {
+    from rootProject.file('web')
+    into carpetaJuego
+    filteringCharset = 'UTF-8'
+    filesMatching('index.html') {
+        filter { it.replaceAll('href="https://fonts\\.googleapis\\.com[^"]*"', 'href="fuentes.css"') }
+    }
+}
+tasks.named('preBuild') { dependsOn juego }
