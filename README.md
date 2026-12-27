@@ -1,6 +1,6 @@
 # Footbreaker
 
-Juego de fútbol 3D para móvil. Todo el juego está en `web/index.html`; el resto lo mete en una app de Android que funciona sin internet.
+Juego de fútbol 3D para móvil. El juego está en `web/index.html` y los dibujos de los cromos en `web/cromos/`; el resto lo mete en una app de Android que funciona sin internet.
 
 ## Compilar
 

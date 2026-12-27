@@ -21,7 +21,11 @@ public class Principal extends Activity {
     // Dirección interna que Android reserva para esto: no sale a la red y guarda las partidas
     private static final String CASA = "appassets.androidplatform.net";
     private static final String ATRAS =
-        "(function(){try{var e=juego.estado;if(e==='menu')return 'salir';"
+        "(function(){try{var e=juego.estado,d=function(i){return document.getElementById(i)};"
+        + "if(e==='menu'){if(!d('mIni').hidden)return 'salir';"
+        + "d(d('mModo').hidden?'mOpc':'mModo').querySelector('[data-m=mIni]').click();return ''}"
+        + "if(e==='fin'){juego.ir(d('fLig').hidden?'rap':'mapa');return ''}"
+        + "if(e==='cromos'){juego.ir('mapa');return ''}"
         + "if(e==='play'){document.getElementById('bPausa').click();return ''}"
         + "if(e==='pausa'){document.getElementById('bSeguir').click();return ''}"
         + "var b=[].slice.call(document.querySelectorAll('button[aria-label^=\"Volver\"]'))"
@@ -58,9 +62,9 @@ public class Principal extends Activity {
                 String ruta = r.getUrl().getPath();
                 if (CASA.equals(r.getUrl().getHost()) && ruta != null && ruta.length() > 1) {
                     try {
-                        boolean letra = ruta.endsWith(".woff2");
-                        String tipo = letra ? "font/woff2" : ruta.endsWith(".css") ? "text/css" : "text/html";
-                        return new WebResourceResponse(tipo, letra ? null : "utf-8", getAssets().open(ruta.substring(1)));
+                        String tipo = ruta.endsWith(".woff2") ? "font/woff2" : ruta.endsWith(".webp") ? "image/webp"
+                            : ruta.endsWith(".css") ? "text/css" : "text/html";
+                        return new WebResourceResponse(tipo, tipo.startsWith("text") ? "utf-8" : null, getAssets().open(ruta.substring(1)));
                     } catch (IOException e) {
                         // no está en la app: responde vacío
                     }
