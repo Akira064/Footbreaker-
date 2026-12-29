@@ -1,0 +1,29 @@
+name: Publicar APK
+# Solo a mano: crea una página de descarga pública con el APK de una compilación ya hecha
+on:
+  workflow_dispatch:
+    inputs:
+      compilacion:
+        description: Número largo de la compilación (el del final de su dirección)
+        required: true
+      etiqueta:
+        description: Versión, por ejemplo v1.0.3
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      COMPILACION: ${{ inputs.compilacion }}
+      ETIQUETA: ${{ inputs.etiqueta }}
+    steps:
+      - name: Coger el APK
+        run: gh run download "$COMPILACION" -n Footbreaker && ls -l Footbreaker.apk && unzip -tq Footbreaker.apk
+      - name: Crear la página de descarga
+        run: |
+          gh release create "$ETIQUETA" Footbreaker.apk --title "Footbreaker ${ETIQUETA#v}" --latest --notes "Juego de fútbol para Android (8.0 o superior). Descarga \`Footbreaker.apk\` y ábrelo para instalarlo. Si ya tienes el juego, instálalo encima y conservas la partida."

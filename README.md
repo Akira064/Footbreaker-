@@ -2,6 +2,10 @@
 
 Juego de fútbol 3D para móvil. El juego está en `web/index.html` y los dibujos de los cromos en `web/cromos/` y los de las botas en `web/botas/`; el resto lo mete en una app de Android que funciona sin internet.
 
+## Descargar
+
+[Footbreaker.apk](https://github.com/Akira064/Footbreaker-/releases/latest/download/Footbreaker.apk), la última versión publicada. Para publicar otra: **Actions → Publicar APK → Run workflow**, con el número de la compilación y la versión.
+
 ## Compilar
 
 Cada cambio en `main` compila solo. También a mano: **Actions → Compilar APK → Run workflow**.
