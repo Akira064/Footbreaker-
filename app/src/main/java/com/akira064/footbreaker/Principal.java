@@ -63,7 +63,7 @@ public class Principal extends Activity {
                 if (CASA.equals(r.getUrl().getHost()) && ruta != null && ruta.length() > 1) {
                     try {
                         String tipo = ruta.endsWith(".woff2") ? "font/woff2" : ruta.endsWith(".webp") ? "image/webp"
-                            : ruta.endsWith(".css") ? "text/css" : "text/html";
+                            : ruta.endsWith(".json") ? "application/json" : ruta.endsWith(".css") ? "text/css" : "text/html";
                         return new WebResourceResponse(tipo, tipo.startsWith("text") ? "utf-8" : null, getAssets().open(ruta.substring(1)));
                     } catch (IOException e) {
                         // no está en la app: responde vacío

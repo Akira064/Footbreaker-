@@ -1,1 +1,2 @@
 Aquí deja la compilación las letras del juego (Lilita One y Nunito, licencia OFL).
+La letra del equipo Sumo es Potta One (licencia OFL, en LICENCIA-Potta-One.txt) y va dentro de index.html.
